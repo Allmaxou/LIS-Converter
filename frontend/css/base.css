@@ -1,0 +1,30 @@
+/* Elements de base : reinitialisation, typographie, champs, boutons. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.45 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; color: var(--muted); }
+select, textarea { font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+select { padding: .45rem .5rem; }
+
+button { font: inherit; border-radius: 4px; padding: .5rem .9rem; cursor: pointer; border: 1px solid var(--line); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.primary:hover { filter: brightness(1.08); }
+button.ghost { background: transparent; color: var(--ink); }
+button.ghost:hover { border-color: var(--accent); }
+button.caution { background: transparent; color: var(--warn); border-color: var(--warn); }
+button.caution:hover { background: var(--warn-bg); }
+button:disabled { opacity: .5; cursor: default; }
+kbd { font: inherit; font-size: .75rem; opacity: .75; margin-left: .35rem; }
+
+.muted { color: var(--muted); font-size: .85rem; }
+.status { font-size: .85rem; color: var(--muted); }
+.status.ok { color: var(--ok); font-weight: 600; }
+.status.err { color: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,38 @@
+/* Composants : saisie, zone de depot PDF, reference, messages, changements, copie par bloc. */
+#input { flex: 1; min-height: 120px; resize: none; padding: .6rem .7rem; font-size: 13px; line-height: 1.5;
+         font-family: ui-monospace, Consolas, "Courier New", monospace; }
+
+.drop { border: 1.5px dashed var(--line); border-radius: 4px; padding: .8rem 1rem; display: flex; flex-direction: column;
+        gap: .15rem; cursor: pointer; background: var(--field); transition: border-color .15s, background .15s; }
+.drop span { color: var(--muted); font-size: .85rem; }
+.drop:hover, .drop.over { border-color: var(--accent); }
+.drop.over { background: color-mix(in srgb, var(--accent) 12%, var(--field)); }
+.drop.busy { opacity: .6; pointer-events: none; }
+
+.refbar { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .5rem .7rem; background: var(--field);
+          border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; }
+.refbar button { padding: .3rem .65rem; font-size: .85rem; }
+.ref-num { font: 650 1.4rem/1 ui-monospace, Consolas, "Courier New", monospace; letter-spacing: .05em; }
+.ref-suffix { font: 600 .95rem ui-monospace, Consolas, "Courier New", monospace; color: var(--muted);
+              padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 3px; }
+.ref-suffix:empty { display: none; }
+
+.messages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }
+.messages li { padding: .3rem .6rem; border-left: 3px solid var(--warn); background: var(--warn-bg); overflow-wrap: anywhere; }
+.messages li.error { border-color: var(--bad); background: var(--bad-bg); }
+
+.changes { font-size: .85rem; border: 1px solid var(--line); border-radius: 4px; background: var(--field); }
+.changes summary { cursor: pointer; padding: .4rem .7rem; color: var(--muted); }
+.chg-scroll { max-height: 11rem; overflow: auto; }
+.changes table { border-collapse: collapse; width: 100%; }
+.changes td { padding: .2rem .7rem; border-top: 1px solid var(--line); }
+.changes td.k { color: var(--muted); white-space: nowrap; }
+.changes td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.blocks { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.blocks > button, .block-btns button { padding: .3rem .6rem; font-size: .85rem; }
+.block-btns { display: inline-flex; gap: .3rem; flex-wrap: wrap; }
+.block-btns button { min-width: 2.4rem; }
+.block-btns button.done { border-color: var(--ok); color: var(--ok); }
+
+@media (max-width: 900px) { #input { min-height: 220px; } }

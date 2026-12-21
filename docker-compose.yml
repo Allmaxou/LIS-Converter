@@ -1,0 +1,16 @@
+services:
+  lis-converter:
+    build: .
+    image: lis-converter:latest
+    container_name: lis-converter
+    restart: unless-stopped
+    ports:
+      # BIND=127.0.0.1 : ce poste seulement ; BIND=0.0.0.0 : tout le reseau interne
+      - "${BIND:-127.0.0.1}:${PORT:-8000}:8000"
+    volumes:
+      # Regles modifiables sans reconstruire l'image (relues a chaque requete)
+      - ./backend/app/rules_config.json:/app/backend/app/rules_config.json:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

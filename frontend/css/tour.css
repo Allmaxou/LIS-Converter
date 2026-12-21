@@ -1,0 +1,25 @@
+/* Guide d'utilisation : bulle pas à pas (js/tour/). */
+.tour-backdrop { position: fixed; inset: 0; z-index: 1000; }
+.tour-backdrop.dim { background: rgba(8, 16, 22, .62); }
+
+.tour-spot { position: fixed; z-index: 1001; border-radius: 6px; pointer-events: none;
+             box-shadow: 0 0 0 9999px rgba(8, 16, 22, .62); outline: 2px solid var(--accent);
+             transition: top .2s ease, left .2s ease, width .2s ease, height .2s ease; }
+
+.tour-bubble { position: fixed; z-index: 1002; width: min(340px, calc(100vw - 16px)); padding: 1rem 1.1rem;
+               background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+               border-left: 3px solid var(--accent); border-radius: 6px; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.tour-counter { margin: 0 0 .2rem; font-size: .8rem; color: var(--muted); }
+.tour-title { margin: 0 0 .4rem; font-size: 1rem; font-weight: 650; }
+.tour-text { margin: 0 0 .9rem; font-size: .9rem; line-height: 1.5; }
+.tour-actions { display: flex; align-items: center; gap: .4rem; }
+.tour-actions button { padding: .35rem .75rem; font-size: .85rem; }
+.tour-spacer { flex: 1; }
+
+.tour-arrow { position: absolute; width: 12px; height: 12px; background: var(--panel); transform: rotate(45deg); }
+.tour-arrow.arrow-top { top: -7px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.tour-arrow.arrow-bottom { bottom: -7px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.tour-arrow.arrow-left { left: -7px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tour-arrow.arrow-right { right: -7px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }

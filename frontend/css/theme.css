@@ -1,0 +1,11 @@
+/* Couleurs : clair / sombre. Polices systeme uniquement (aucune ressource externe). */
+:root[data-theme="light"] {
+  --bg:#e9edf1; --panel:#f7f9fa; --field:#fff; --ink:#15212c; --muted:#566674; --line:#c7d0d8;
+  --accent:#0b7a8a; --accent-ink:#fff; --warn:#b85f00; --warn-bg:rgba(224,123,0,.26);
+  --bad:#c42b37; --bad-bg:rgba(208,48,60,.26); --ok:#1f7a45; --gauge:#dde4ea;
+}
+:root[data-theme="dark"] {
+  --bg:#0c1216; --panel:#141c22; --field:#0f171d; --ink:#dbe6ee; --muted:#8b9ba8; --line:#27353f;
+  --accent:#3cc8d6; --accent-ink:#06222a; --warn:#ffa133; --warn-bg:rgba(255,161,51,.28);
+  --bad:#ff6670; --bad-bg:rgba(255,102,112,.28); --ok:#4cd48a; --gauge:#1a252d;
+}

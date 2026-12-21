@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertisseur LIS AS/400</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/editor.css">
+  <link rel="stylesheet" href="/css/tour.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Convertisseur de résultats vers LIS</h1>
+    <div class="top-actions">
+      <button id="helpBtn" class="ghost" type="button">Aide</button>
+      <button id="themeBtn" class="ghost" type="button">Mode sombre</button>
+    </div>
+  </header>
+
+  <main class="split">
+    <section class="pane" aria-labelledby="h-in">
+      <h2 id="h-in">Source</h2>
+
+      <div class="controls">
+        <label>Laboratoire sous-traitant <select id="lab"></select></label>
+        <label>Gabarit AS/400 <select id="profile"></select></label>
+      </div>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Déposer ou choisir un fichier PDF">
+        <strong>Déposez un PDF ici</strong>
+        <span>ou cliquez pour le choisir. Le texte extrait apparaît ci-dessous.</span>
+        <label class="inline"><input type="checkbox" id="tables"> Lire les tableaux</label>
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <label class="grow">Texte brut (email, PDF extrait)
+        <textarea id="input" spellcheck="false" placeholder="Collez ici le contenu de l'email ou du résultat…"></textarea>
+      </label>
+
+      <div class="actions">
+      <button id="convert" class="primary" type="button">Convertir <kbd>Ctrl+Entrée</kbd></button>
+      <span id="inStatus" class="status" role="status"></span>
+      <button id="clear" class="caution push-end" type="button">Vider</button>
+    </div>
+    </section>
+
+    <section class="pane" aria-labelledby="h-out">
+      <h2 id="h-out">Prévisualisation AS/400</h2>
+
+      <div class="refbar">
+        <span class="muted">Référence</span>
+        <span id="refNum" class="ref-num">–</span>
+        <span id="refSuffix" class="ref-suffix"></span>
+        <select id="refPick" hidden aria-label="Autre référence détectée"></select>
+        <button id="copyRef" class="ghost" type="button" disabled>Copier</button>
+        <button id="copyRefFull" class="ghost" type="button" hidden>Copier avec suffixe</button>
+        <span id="refNote" class="muted"></span>
+        <span id="refStatus" class="status" role="status"></span>
+      </div>
+
+      <div class="gauge">
+        <div class="gutter-spacer"></div>
+        <div id="ruler" class="ruler" aria-hidden="true"></div>
+      </div>
+      <div class="editor">
+        <div id="gutter" class="gutter" aria-hidden="true"></div>
+        <div class="stack">
+          <pre id="backdrop" class="backdrop" aria-hidden="true"></pre>
+          <textarea id="output" class="output" wrap="off" spellcheck="false" autocomplete="off"
+                    aria-label="Résultat formaté, modifiable"></textarea>
+          <div id="limit" class="limit" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <ul id="alerts" class="messages" aria-live="polite" hidden></ul>
+      <ul id="warnings" class="messages" aria-live="polite"></ul>
+
+      <details id="changes" class="changes" hidden>
+        <summary id="changesSum"></summary>
+        <div class="chg-scroll"><table><tbody id="changesBody"></tbody></table></div>
+      </details>
+
+      <div id="blocks" class="blocks" hidden>
+        <span class="muted">Copier par bloc</span>
+        <span id="blockBtns" class="block-btns"></span>
+        <button id="blockNext" class="ghost" type="button"></button>
+      </div>
+
+      <div class="actions">
+        <button id="copy" class="primary" type="button">Copier pour AS/400</button>
+        <span id="outStatus" class="status" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
