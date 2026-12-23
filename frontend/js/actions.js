@@ -1,4 +1,4 @@
-/** Actions de l'utilisateur : convertir, vider, copier, télécharger. */
+/** Actions de l'utilisateur : convertir, vider, copier. */
 import { el } from "./elements.js";
 import { copyText, say } from "./dom.js";
 import { state } from "./state.js";

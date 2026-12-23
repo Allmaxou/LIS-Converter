@@ -10,6 +10,13 @@ services:
     volumes:
       # Regles modifiables sans reconstruire l'image (relues a chaque requete)
       - ./backend/app/rules_config.json:/app/backend/app/rules_config.json:ro
+    environment:
+      - LIS_API_DOCS=${API_DOCS:-0}   # 1 = active /api/docs (charge Swagger depuis un CDN)
+    read_only: true
+    tmpfs:
+      - /tmp            # PDF televerses (spool temporaire)
+    mem_limit: 1g       # un PDF piege ne doit pas saturer l'hote
+    pids_limit: 100
     security_opt:
       - no-new-privileges:true
     cap_drop:

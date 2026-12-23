@@ -25,7 +25,6 @@ function bindEvents() {
   el.lab.addEventListener("change", () => {
     el.profile.value = state.config.labs.find((lab) => lab.id === el.lab.value).default_profile;
     refreshOutput();
-
   });
   el.profile.addEventListener("change", refreshOutput);
 
@@ -49,6 +48,7 @@ async function init() {
   initTheme();
   measureCharWidth();
   state.config = await fetchConfig();
+  el.appVersion.textContent = `v${state.config.version}`;
   populateSelectors();
   bindEvents();
   refreshOutput();

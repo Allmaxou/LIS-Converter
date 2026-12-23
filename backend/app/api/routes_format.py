@@ -1,4 +1,4 @@
-"""POST /api/format (conversion) et POST /api/export (fichier .txt)."""
+"""POST /api/format : conversion du texte selon le laboratoire et le gabarit."""
 from fastapi import APIRouter, HTTPException
 
 from ..core.pipeline import format_text

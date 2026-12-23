@@ -2,7 +2,8 @@
 
 export const $ = (selector) => document.querySelector(selector);
 
-export const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+export const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 /** Affiche un message de statut (kind : "ok" | "err" | ""), effacé après `clearAfterMs` si fourni. */
 export function say(node, message, kind = "", clearAfterMs = 0) {

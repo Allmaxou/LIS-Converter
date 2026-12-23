@@ -1,6 +1,8 @@
 """GET /api/config : laboratoires et gabarits disponibles pour l'interface."""
 from fastapi import APIRouter
 
+from .. import __version__
+
 from ..core.config import get_profile, load_config
 
 router = APIRouter(prefix="/api", tags=["config"])
@@ -18,4 +20,4 @@ def read_config():
         profile = get_profile(cfg, profile_id)
         profiles.append({"id": profile_id, "label": raw.get("label", profile_id),
                          **{key: profile[key] for key in PUBLIC_PROFILE_KEYS}})
-    return {"labs": labs, "profiles": profiles}
+    return {"version": __version__, "labs": labs, "profiles": profiles}

@@ -152,9 +152,10 @@
     "ß": "ss"
   },
   "reference": {
-    "_comment": "Regex (groupes nommes base = 7 chiffres, suffix = suffixe eventuel). Couvre 'r‚f‚rence' (accents casses). Ajouter d'autres formulations ici.",
+    "_comment": "Regex (groupes nommes base = 7 chiffres, suffix = suffixe eventuel). Couvre 'r‚f‚rence' (accents casses) et le neerlandais 'Uw referentie'. Ajouter d'autres formulations ici.",
     "patterns": [
-      "votre\\s+r.{1,2}f.{1,2}rence\\s*:?\\s*(?P<base>\\d{7})(?P<suffix>(?:[ \\t\\u00a0]?[0-9A-Za-z]{1,4})?)(?![0-9A-Za-z])"
+      "votre\\s+r.{1,2}f.{1,2}rence\\s*:?\\s*(?P<base>\\d{7})(?P<suffix>(?:[ \\t\\u00a0]?[0-9A-Za-z]{1,4})?)(?![0-9A-Za-z])",
+      "(?<![0-9A-Za-z])uw\\s+referentie\\s*:?\\s*(?P<base>\\d{7})(?P<suffix>(?:[ \\t\\u00a0]?[0-9A-Za-z]{1,4})?)(?![0-9A-Za-z])"
     ]
   }
 }

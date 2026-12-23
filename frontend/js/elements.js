@@ -15,5 +15,5 @@ export const el = {
   changes: $("#changes"), changesSummary: $("#changesSum"), changesBody: $("#changesBody"),
   blocks: $("#blocks"), blockButtons: $("#blockBtns"), blockNext: $("#blockNext"),
   // actions
-  copy: $("#copy"), outStatus: $("#outStatus"), themeBtn: $("#themeBtn"),
+  copy: $("#copy"), outStatus: $("#outStatus"), themeBtn: $("#themeBtn"), appVersion: $("#appVersion"),
 };

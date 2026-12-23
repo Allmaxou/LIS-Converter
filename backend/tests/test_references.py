@@ -15,6 +15,12 @@ def test_all_known_variants():
     assert refs("VOTRE REFERENCE : 1234567 Patient X") == [("1234567", "")]
 
 
+def test_dutch_variant():
+    assert refs("Uw referentie: 5693869 C") == [("5693869", "C")]
+    assert refs("UW REFERENTIE : 5693869") == [("5693869", "")]
+    assert refs("Nieuw referentie: 5693869") == []   # 'uw' doit etre un mot entier
+
+
 def test_multiple_unique_and_none():
     found = extract_references("Votre référence: 1111111\nVotre référence: 2222222 B\nVotre référence: 1111111")
     assert [r["base"] for r in found] == ["1111111", "2222222"] and found[1]["raw"] == "2222222 B"

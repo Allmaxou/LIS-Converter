@@ -9,7 +9,7 @@ donc la même entrée donne toujours la même sortie.
 ```
 lis-converter/
 ├── Dockerfile, docker-compose.yml, .dockerignore, .env.example
-├── requirements.txt, run.sh, run.bat
+├── requirements.txt (+ requirements-dev.txt pour les tests), run.sh, run.bat
 ├── backend/
 │   ├── pytest.ini
 │   ├── app/
@@ -26,7 +26,6 @@ lis-converter/
 │   │       ├── numbers.py       contrôle d'intégrité des nombres
 │   │       ├── changes.py       journal « ce qui a changé »
 │   │       ├── pipeline.py      enchaîne les étapes (format_text)
-│   │       ├── export.py        fichier .txt
 │   │       ├── pdf.py           extraction pdfplumber
 │   │       └── references.py    « Votre référence : … »
 │   └── tests/                   un fichier de tests par module
@@ -34,7 +33,7 @@ lis-converter/
     ├── index.html
     ├── css/    theme, base, layout, components, editor
     └── js/     un rôle par fichier (modules ES) :
-        main.js (démarrage) · actions.js · api.js · state.js · elements.js · dom.js · theme.js
+        main.js (démarrage) · tour/ (guide) · actions.js · api.js · state.js · elements.js · dom.js · theme.js
         analysis.js + numbers.js (logique pure) · editor.js · output.js · alerts.js · blocks.js
         changes.js · reference.js · pdf.js
 ```
@@ -63,7 +62,7 @@ Serveur hors-ligne : sur un poste connecté, `pip download -r requirements.txt -
 ./run.sh 0.0.0.0 8000       # accessible depuis le réseau interne
 ```
 Équivalent : `cd backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` (Windows : `run.bat`).
-Documentation de l'API : `/api/docs`. Tests : `cd backend && python -m pytest`.
+Documentation de l'API : `/api/docs`, désactivée par défaut (`LIS_API_DOCS=1`, ou `API_DOCS=1` dans `.env` avec Docker). Tests : `pip install -r requirements-dev.txt` puis `cd backend && python -m pytest`.
 
 ## Lancement avec Docker
 
@@ -95,8 +94,12 @@ Serveur sans internet : `docker save lis-converter:latest -o lis-converter.tar`,
 Le repère de colonne 1 est ajouté **après** la normalisation : il n'est jamais translittéré. Dans le gabarit ASCII, le fichier
 `.txt` exporté passe alors en ISO-8859-1 (sur-ensemble de l'ASCII) pour que ce repère reste correct.
 
+## Version
+Source unique : `__version__` dans `backend/app/__init__.py`, affichée dans l'en-tête et renvoyée par `/api/config`.
+À chaque mise à jour : incrémenter la version et compléter [CHANGELOG.md](CHANGELOG.md).
+
 ## Aides à la relecture
-- **Référence** : détecte « Votre référence : 5510856 1 » (même avec « r‚f‚rence ») ; copie les 7 chiffres ou avec le suffixe.
+- **Référence** : détecte « Votre référence : 5510856 1 » (même avec « r‚f‚rence ») et « Uw referentie: 5693869 C » ; copie les 7 chiffres ou avec le suffixe.
 - **Alertes** : n'apparaissent qu'en cas de problème (ligne trop longue, ligne en trop dans un bloc, repère manquant,
   caractère non compatible, **nombre absent ou modifié** par rapport au texte source, y compris après retouche manuelle).
 - **Ce qui a changé** : liste dépliable des remplacements, suppressions et mises en page de la conversion.
@@ -106,4 +109,6 @@ Le repère de colonne 1 est ajouté **après** la normalisation : il n'est jamai
 - En HTTP sur le réseau interne, l'API presse-papiers est bloquée : l'appli bascule sur `execCommand('copy')`.
 - Les PDF scannés ne sont pas lus (pas d'OCR). Les caractères `�` présents dans le texte source viennent de la source,
   pas de l'appli : ils sont supprimés et signalés.
-- Les données ne sont ni stockées ni journalisées par l'appli (logs d'accès désactivés dans Docker).
+- Les données ne sont ni stockées ni journalisées par l'appli (logs d'accès désactivés dans Docker, réponses de l'API en
+  `Cache-Control: no-store`).
+- Pas d'authentification ni de HTTPS : réservé au poste local ou à un réseau interne de confiance (voir Sécurité).
